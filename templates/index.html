@@ -1,0 +1,381 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Churn rate  Predictor</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background-color: #2c2f33;
+        color: #000;
+      }
+      .card {
+        margin-top: 60px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .btn-primary {
+        background-color: #007bff;
+        border: none;
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card p-4">
+        <h2 class="text-center mb-5">Welcome to Churn rate  Predictor</h2>
+        <form action="/predict" method="post" id="predictionForm">
+
+          <!-- Carat (Left) and Cut (Right) -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+             <label for="GENDER" class="form-label">Gender</label><br>
+                  <select name="gender" class="form-control" id="gender"  placeholder="Enter gender" required>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+      
+                 </select>  
+              
+            </div>
+
+            <div class="col-md-6">
+              <label for="SeniorCitizen" class="form-label">SeniorCitizen or Not</label><br>
+              <select name="Senior" class="form-control" placeholder="Enter Senior Citizen or not" required>
+                 <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+            </div>
+          </div>
+
+          
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="Partner" class="form-label">Partner</label><br>
+              <select name="Partner" class="form-control" placeholder="Enter Partner has or not" required>
+                 <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+            
+                     
+            </div>
+
+             <div class="col-md-6">
+              
+                 <label for="Dependents" class="form-label"> Enter if Dependent or not</label><br>
+              <select name="Dependents" class="form-control" placeholder="Enter Dependent or not" required>
+                 <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+            
+               
+            </div>
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+               
+                <label for="tenure" class="form-label">Select tenure(an integar value between 0 and 72)</label>
+               <input type="number" class="form-control" name="tenure" id="tenure"   placeholder="Enter tenure" required>
+                
+              
+            </div>
+
+             <div class="col-md-6">
+              
+                 <label for="PhoneService" class="form-label"> Enter PhoneService</label><br>
+              <select name="phone" class="form-control" id="PhoneService" placeholder="Enter PhoneService" required>
+                 <option value="1">Yes</option>
+                    <option value="0">No</option>
+                  </select>
+                
+                
+            </div>
+              
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="MultipleLines" class="form-label"> Enter MultipleLines</label><br>
+              <select name="MultipleLines" class="form-control" id="MultipleLines" placeholder="Enter MultipleLines" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No phone Service</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="InternetService" class="form-label" >Select InternetService</label><br>
+              <select name="Internet" class="form-control" id="intent" placeholder="Enter Internet Service" required>
+                {% for Internet in Internets %}
+                  <option value="{{ Internet }}">{{ Internet }}</option>
+                {% endfor %}
+              </select>
+                
+                
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="OnlineSecurity" class="form-label" >Select OnlineSecurity</label><br>
+              <select name="OnlineSecurity" class="form-control" id="OnlineSecurity"placeholder="Enter Online security" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No Internet Service</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="OnlineBackup" class="form-label" >Select OnlineBackup</label><br>
+              <select name="OnlineBackup" class="form-control" id="OnlineBackup"placeholder="Enter OnlineBackup" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No Internet Service</option>
+                    <option value="0">No</option>
+                  </select>
+                
+                
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                 <label for="DeviceProtection" class="form-label" >Select DeviceProtection</label><br>
+              <select name="DeviceProtection" class="form-control" id="DeviceProtection"placeholder="Enter DeviceProtection" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No Internet Service</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="TechSupport" class="form-label" >Select TechSupport</label><br>
+              <select name="TechSupport" class="form-control" id="TechSupport"placeholder="Enter TechSupport" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No Internet Service</option>
+                    <option value="0">No</option>
+                  </select>
+                
+                
+            </div>
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+              
+                 <label for="StreamingTV" class="form-label" >Select StreamingTV</label><br>
+              <select name="StreamingTV" class="form-control" id="StreamingTV"placeholder="Enter StreamingTV" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No Internet Service</option>
+                    <option value="0">No</option>
+                  </select>
+                </div>
+                
+            <div class="col-md-6">
+              
+                 <label for="StreamingMovies" class="form-label" >Select StreamingMovies</label><br>
+              <select name="Streaming" class="form-control" id="StreamingMovies"placeholder="Enter StreamingMovies" required>
+                 <option value="2">Yes</option>
+                 <option value="1">No Internet Service</option>
+                    <option value="0">No</option>
+                  </select>
+                </div> 
+                </div> 
+                
+         <div class="row mb-4">
+            <div class="col-md-6">
+              
+                 <label for="Contract" class="form-label" >Select Contract Type</label><br>
+              <select name="Contract" class="form-control" id="Contract" placeholder="Enter Contract" required>
+                 <option value="2">Two year</option>
+                 <option value="1">One year</option>
+                    <option value="0">month-to-month</option>
+                  </select>
+                </div>
+                
+            <div class="col-md-6">
+              
+                 <label for="PaperlessBilling" class="form-label" >Select PaperlessBilling</label><br>
+              <select name="PaperlessBilling" class="form-control" id="StreamingMovies"placeholder="Enter PaperlessBilling" required>
+                 <option value="1">Yes</option>
+                 
+                    <option value="0">No</option>
+                  </select>
+                </div> 
+                </div> 
+                
+                <div class="row mb-4">
+            <div class="col-md-6">
+              
+                 <label for="PaymentMethod" class="form-label" >Select PaymentMethod</label><br>
+              <select name="Payment" class="form-control" id="intent" placeholder="Enter PaymentMethod" required>
+                {% for Payment in Payments %}
+                  <option value="{{ Payment }}">{{ Payment }}</option>
+                {% endfor %}
+              </select>
+                </div>
+                
+            <div class="col-md-6">
+              
+                 <label for="MonthlyCharges" class="form-label">Select MonthlyCharges(an float value between 15 and 120,in TK)</label>
+               <input type="number" class="form-control" name="MonthlyCharges" id="tenure" step="0.001"  placeholder="Enter MonthlyCharges" required>
+                </div> 
+                </div>   
+
+
+           <div class="row mb-4"> 
+            <div class="col-md-6">
+              
+                 <label for="TotalCharges" class="form-label">Select TotalCharges(an float value between 18 and 8800,in TK)</label>
+               <input type="number" class="form-control" name="TotalCharges" step="0.001" id="tenure"   placeholder="Enter TotalCharges" required>
+                </div> 
+                </div>       
+                     
+            
+
+             
+                
+                
+            
+          </div>
+         
+         
+                
+
+                     
+            
+
+             
+
+          
+          
+
+          <!-- Predict Button -->
+          <div class="row mb-5">
+            <div class="col-md-12">
+              <button type="submit" style="color:blue;text-align: center;">Predict Customer Status</button>
+                
+            </div>
+          </div>
+        </form>
+        {% if prediction %}
+             <h3 style="color:blueviolet;text-align: center;">Prediction: {{ prediction }}</h3>
+         {% endif %}
+       
+      </div>
+
+      </div>
+
+     <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('predictionForm');
+
+        const onlineSecuritySelect = document.getElementById('OnlineSecurity');
+        const dependentFields = [
+          'OnlineBackup',
+          'DeviceProtection',
+          'TechSupport',
+          'StreamingTV',
+          'StreamingMovies'
+        ];
+      
+        function updateDependentFields() {
+          const isNoInternetService = onlineSecuritySelect.value === '1';
+          
+          dependentFields.forEach(fieldId => {
+            const selectElement = document.getElementById(fieldId);
+            
+            if (isNoInternetService) {
+              // If OnlineSecurity is "No Internet Service", set all dependent fields to "No Internet Service"
+              selectElement.value = '1';
+              selectElement.classList.add('disabled-field');
+              selectElement.readOnly = true;
+              
+            } else {
+              // Otherwise, enable all dependent fields
+              selectElement.classList.remove('disabled-field');
+              selectElement.readOnly = false;
+            }
+          
+          });
+        }
+
+        // Add event listener to OnlineSecurity dropdown
+        onlineSecuritySelect.addEventListener('change', updateDependentFields);
+         // Initialize dependent fields on page load
+        updateDependentFields();
+      
+       const phoneServiceSelect = document.getElementById('PhoneService');
+        const multipleLinesSelect = document.getElementById('MultipleLines');
+        
+        function updateMultipleLines() {
+          const hasPhoneService = phoneServiceSelect.value === '1';
+          
+          if (hasPhoneService) {
+            // If PhoneService is "Yes", enable MultipleLines with options "Yes" and "No"
+            multipleLinesSelect.classList.remove('disabled-field');
+            multipleLinesSelect.readOnly = false;
+
+            multipleLinesSelect.innerHTML = `
+              <option value="2">Yes</option>
+              <option value="0">No</option>
+            `;
+
+            multipleLinesSelect.value = '0';
+          } else {
+            // If PhoneService is "No", set MultipleLines to "No phone Service"
+            multipleLinesSelect.innerHTML = `
+              <option value="1">No phone Service</option>
+            `;
+            multipleLinesSelect.value = '1';
+            multipleLinesSelect.classList.add('disabled-field');
+            multipleLinesSelect.readOnly = true;
+          }
+        }
+
+           phoneServiceSelect.addEventListener('change', updateMultipleLines);
+        
+        // Initialize MultipleLines on page load
+        updateMultipleLines();
+
+        // Ensure all fields are enabled before form submission
+        form.addEventListener('submit', function() {
+          // Re-enable all potentially disabled fields before submission
+          const allSelects = form.querySelectorAll('select');
+          allSelects.forEach(select => {
+            select.readOnly = false;
+            select.disabled = false;
+          });
+        });
+
+            });
+    </script>
+           
+    
+    
+  </body>
+</html>
+
+    
+  
